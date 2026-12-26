@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #060812;
+  --glass-bg: rgba(20, 25, 45, 0.72);
+  --glass-bg-strong: rgba(14, 18, 35, 0.88);
+  --theme-accent: #38bdf8;
+  --theme-accent-2: #6366f1;
+  --theme-cryo: #67e8f9;
+  --theme-crimson: #fb7185;
+  --theme-border: rgba(103, 232, 249, 0.24);
+  --theme-border-strong: rgba(56, 189, 248, 0.48);
+  --theme-glow: rgba(56, 189, 248, 0.16);
+  --theme-aura-1: rgba(56, 189, 248, 0.14);
+  --theme-aura-2: rgba(99, 102, 241, 0.14);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #060812;
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile-first iPhone 14 Pro Max container (430x932 on desktop, 100dvh on iPhone) */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 55% at 50% -10%, var(--theme-aura-1) 0%, transparent 65%),
+    radial-gradient(90% 45% at 95% 95%, var(--theme-aura-2) 0%, transparent 60%),
+    #060812;
+}
+
+@media (min-width: 480px) {
+  body {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.08), transparent 45%),
+      #03040a;
+  }
+  .app-shell {
+    border-left: 1px solid rgba(148, 163, 184, 0.14);
+    border-right: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.85), 0 0 40px var(--theme-glow);
+  }
+}
+
+/* Frosted Cryo/Hydro Glass Card with theme-reactive 1px glowing border */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    0 10px 30px -12px rgba(0, 0, 0, 0.65),
+    0 0 18px -4px var(--theme-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--theme-border-strong);
+  box-shadow:
+    0 14px 36px -12px rgba(0, 0, 0, 0.78),
+    0 0 24px -4px var(--theme-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-bar {
+  background: rgba(8, 11, 24, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-color: var(--theme-border);
+}
+
+.theme-btn-primary {
+  background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-2));
+  box-shadow: 0 6px 20px -4px var(--theme-glow);
+}
+
+.theme-ring {
+  border-color: var(--theme-border-strong);
+  box-shadow: 0 0 16px -3px var(--theme-glow);
+}
+
+/* Hide scrollbars cleanly for iOS feel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle floating snow/sparkle particles */
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--p-opacity, 0.55);
+  }
+  85% {
+    opacity: var(--p-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(var(--p-drift, 24px), 108vh, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.snow-particle {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: snowFall var(--p-dur, 14s) linear infinite;
+  animation-delay: var(--p-delay, 0s);
+}
+
+/* Floating +3 Primogem sparkle pop */
+@keyframes floatPrimogem {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.12);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -44px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -68px) scale(0.92);
+  }
+}
+
+.animate-float-primogem {
+  animation: floatPrimogem 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Genshin Wish Meteor Animations */
+@keyframes meteorStreak {
+  0% {
+    transform: translate(115vw, -35vh) rotate(-32deg) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+    transform: translate(2vw, 2vh) rotate(-32deg) scale(1.18);
+  }
+  100% {
+    transform: translate(-18vw, 18vh) rotate(-32deg) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes starBurstFlash {
+  0% {
+    transform: scale(0.12);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cardRevealPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) translateY(22px);
+    filter: brightness(2.1);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+    filter: brightness(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes mascotBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-meteor {
+  animation: meteorStreak 1.55s cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+}
+
+.animate-starburst {
+  animation: starBurstFlash 0.9s ease-out forwards;
+}
+
+.animate-slow-spin {
+  animation: slowSpin 16s linear infinite;
+}
+
+.animate-card-reveal {
+  animation: cardRevealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-mascot-float {
+  animation: mascotBounce 3.6s ease-in-out infinite;
+}
+
+/* Safe-area utilities */
+.pt-safe {
+  padding-top: max(12px, var(--safe-top));
+}
+.pb-safe {
+  padding-bottom: max(10px, var(--safe-bottom));
+}
