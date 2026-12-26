@@ -1,0 +1,26 @@
+{
+  "name": "FocusFlow — Học Tập & Cầu Nguyện",
+  "short_name": "FocusFlow",
+  "description": "PWA tập trung học tập, Học Sâu nhận Nguyên Thạch, Cầu Nguyện vé chơi & quản lý giấc ngủ phong cách Anime Cryo/Hydro.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060812",
+  "theme_color": "#060812",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
